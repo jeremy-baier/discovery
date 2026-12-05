@@ -393,7 +393,7 @@ def make_outlier_model(psrl, *, priordict=None):
         # Gibbs placeholders. Priors don't enter the HMC conditional given
         # the gibbs sites, so any registered distribution works here.
         coeffs  = numpyro.sample("coeffs",
-                                 dist.Uniform(-1e-4, 1e-4).expand([n_coeffs]))
+                                 dist.Uniform(-1e4, 1e4).expand([n_coeffs]))
         numpyro.sample("theta", dist.Uniform(0, 1))
         z_i     = numpyro.sample("z_i", dist.Binomial(1, 0.5).expand([N]))
         numpyro.sample("q",     dist.Uniform(0, 1).expand([N]))
