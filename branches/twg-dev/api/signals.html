@@ -582,10 +582,10 @@ in <code class="docutils literal notranslate"><span class="pre">noisedict</span>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>chromequad</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.14)"><em>bool</em></a>) – If True, add a per-backend frequency-dependent noise floor term.</p></li>
-<li><p><strong>chromequad_idx_per_backend</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.14)"><em>bool</em></a>) – If True, float a separate chrom_idx for each backend.
+<li><p><strong>chromequad</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – If True, add a per-backend frequency-dependent noise floor term.</p></li>
+<li><p><strong>chromequad_idx_per_backend</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – If True, float a separate chrom_idx for each backend.
 Default False uses a single per-pulsar chrom_idx (better constrained).</p></li>
-<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Reference frequency in MHz for the chromatic scaling.</p></li>
+<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Reference frequency in MHz for the chromatic scaling.</p></li>
 </ul>
 </dd>
 </dl>
@@ -628,8 +628,8 @@ index parameter be shared with a free chromatic Fourier GP (see
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>psr</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">pulsar.Pulsar</span></code>) – Discovery Pulsar object containing TOAs and radio frequencies.</p></li>
-<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Reference frequency in MHz for the chromatic scaling. Default is 1400.0.</p></li>
-<li><p><strong>chrom_idx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Chromatic (radio-frequency) index. If <code class="docutils literal notranslate"><span class="pre">None</span></code> (default) a callable
+<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Reference frequency in MHz for the chromatic scaling. Default is 1400.0.</p></li>
+<li><p><strong>chrom_idx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Chromatic (radio-frequency) index. If <code class="docutils literal notranslate"><span class="pre">None</span></code> (default) a callable
 <code class="docutils literal notranslate"><span class="pre">fmat(chrom_idx)</span> <span class="pre">-&gt;</span> <span class="pre">jnp.ndarray</span></code> is returned so the index can be a free
 parameter; if a value is given, the fixed <span class="math notranslate nohighlight">\(N_\mathrm{TOA} \times 3\)</span>
 basis matrix is returned directly.</p></li>
@@ -673,17 +673,17 @@ grid, to resolve low-frequency power with few extra modes. The binning is
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>psr</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">pulsar.Pulsar</span></code>) – Discovery Pulsar object containing TOAs.</p></li>
-<li><p><strong>components</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Total number of frequency modes, log-spaced plus linear, as for
+<li><p><strong>components</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Total number of frequency modes, log-spaced plus linear, as for
 <a class="reference internal" href="#discovery.signals.fourierbasis" title="discovery.signals.fourierbasis"><code class="xref py py-func docutils literal notranslate"><span class="pre">fourierbasis()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">nlog</span></code> of them are log-spaced and the remaining
 <code class="docutils literal notranslate"><span class="pre">components</span> <span class="pre">-</span> <span class="pre">nlog</span></code> are linear. Must be an int.</p></li>
-<li><p><strong>T</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Time span in seconds that sets the linear grid spacing <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">T</span></code>. Defaults to
+<li><p><strong>T</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Time span in seconds that sets the linear grid spacing <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">T</span></code>. Defaults to
 the span of <code class="docutils literal notranslate"><span class="pre">psr</span></code>’s TOAs.</p></li>
-<li><p><strong>logmode</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a><em>, </em><em>optional</em>) – Index of the lowest linear mode, which sits at <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">logmode)</span> <span class="pre">/</span> <span class="pre">T</span></code>; the
+<li><p><strong>logmode</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Index of the lowest linear mode, which sits at <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">logmode)</span> <span class="pre">/</span> <span class="pre">T</span></code>; the
 log-spaced modes fill in below <code class="docutils literal notranslate"><span class="pre">(logmode</span> <span class="pre">+</span> <span class="pre">0.5)</span> <span class="pre">/</span> <span class="pre">T</span></code>. Default 0 gives the
 standard <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">/</span> <span class="pre">T</span></code> grid. Must be &gt;= 0.</p></li>
-<li><p><strong>f_min</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Lowest frequency covered by the log-spaced modes, in Hz. Required if
+<li><p><strong>f_min</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Lowest frequency covered by the log-spaced modes, in Hz. Required if
 <code class="docutils literal notranslate"><span class="pre">nlog</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>, ignored otherwise.</p></li>
-<li><p><strong>nlog</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a><em>, </em><em>optional</em>) – Number of log-spaced modes, between 0 and <code class="docutils literal notranslate"><span class="pre">components</span></code>. Default 0 gives a
+<li><p><strong>nlog</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Number of log-spaced modes, between 0 and <code class="docutils literal notranslate"><span class="pre">components</span></code>. Default 0 gives a
 purely linear basis.</p></li>
 </ul>
 </dd>
@@ -699,8 +699,8 @@ alternating sine and cosine columns.</p></li>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.14)"><strong>TypeError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">components</span></code> is not an int.</p></li>
-<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.14)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">nlog</span></code> is outside <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">components]</span></code>, <code class="docutils literal notranslate"><span class="pre">logmode</span> <span class="pre">&lt;</span> <span class="pre">0</span></code>, or <code class="docutils literal notranslate"><span class="pre">nlog</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">components</span></code> is not an int.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">nlog</span></code> is outside <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">components]</span></code>, <code class="docutils literal notranslate"><span class="pre">logmode</span> <span class="pre">&lt;</span> <span class="pre">0</span></code>, or <code class="docutils literal notranslate"><span class="pre">nlog</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>
 and <code class="docutils literal notranslate"><span class="pre">f_min</span></code> is None.</p></li>
 </ul>
 </dd>
@@ -724,19 +724,19 @@ and <code class="docutils literal notranslate"><span class="pre">f_min=1</span> 
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>psr</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">pulsar.Pulsar</span></code>) – Discovery Pulsar object containing TOAs and radio frequencies.</p></li>
-<li><p><strong>components</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Total number of frequency modes, log-spaced plus linear, as for
+<li><p><strong>components</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Total number of frequency modes, log-spaced plus linear, as for
 <a class="reference internal" href="#discovery.signals.fourierbasis" title="discovery.signals.fourierbasis"><code class="xref py py-func docutils literal notranslate"><span class="pre">fourierbasis()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">nlog</span></code> of them are log-spaced and the remaining
 <code class="docutils literal notranslate"><span class="pre">components</span> <span class="pre">-</span> <span class="pre">nlog</span></code> are linear. Must be an int.</p></li>
-<li><p><strong>T</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Time span in seconds that sets the linear grid spacing <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">T</span></code>. Defaults to
+<li><p><strong>T</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Time span in seconds that sets the linear grid spacing <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">T</span></code>. Defaults to
 the span of <code class="docutils literal notranslate"><span class="pre">psr</span></code>’s TOAs.</p></li>
-<li><p><strong>logmode</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a><em>, </em><em>optional</em>) – Index of the lowest linear mode, which sits at <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">logmode)</span> <span class="pre">/</span> <span class="pre">T</span></code>; the
+<li><p><strong>logmode</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Index of the lowest linear mode, which sits at <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">logmode)</span> <span class="pre">/</span> <span class="pre">T</span></code>; the
 log-spaced modes fill in below <code class="docutils literal notranslate"><span class="pre">(logmode</span> <span class="pre">+</span> <span class="pre">0.5)</span> <span class="pre">/</span> <span class="pre">T</span></code>. Default 0 gives the
 standard <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">/</span> <span class="pre">T</span></code> grid. Must be &gt;= 0.</p></li>
-<li><p><strong>f_min</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Lowest frequency covered by the log-spaced modes, in Hz. Required if
+<li><p><strong>f_min</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Lowest frequency covered by the log-spaced modes, in Hz. Required if
 <code class="docutils literal notranslate"><span class="pre">nlog</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>, ignored otherwise.</p></li>
-<li><p><strong>nlog</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a><em>, </em><em>optional</em>) – Number of log-spaced modes, between 0 and <code class="docutils literal notranslate"><span class="pre">components</span></code>. Default 0 gives a
+<li><p><strong>nlog</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Number of log-spaced modes, between 0 and <code class="docutils literal notranslate"><span class="pre">components</span></code>. Default 0 gives a
 purely linear basis.</p></li>
-<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Reference radio frequency in MHz. Default 1400.</p></li>
+<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Reference radio frequency in MHz. Default 1400.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -765,19 +765,19 @@ the columns of <a class="reference internal" href="#discovery.signals.log_fourie
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>psr</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">pulsar.Pulsar</span></code>) – Discovery Pulsar object containing TOAs and radio frequencies.</p></li>
-<li><p><strong>components</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Total number of frequency modes, log-spaced plus linear, as for
+<li><p><strong>components</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Total number of frequency modes, log-spaced plus linear, as for
 <a class="reference internal" href="#discovery.signals.fourierbasis" title="discovery.signals.fourierbasis"><code class="xref py py-func docutils literal notranslate"><span class="pre">fourierbasis()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">nlog</span></code> of them are log-spaced and the remaining
 <code class="docutils literal notranslate"><span class="pre">components</span> <span class="pre">-</span> <span class="pre">nlog</span></code> are linear. Must be an int.</p></li>
-<li><p><strong>T</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Time span in seconds that sets the linear grid spacing <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">T</span></code>. Defaults to
+<li><p><strong>T</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Time span in seconds that sets the linear grid spacing <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">T</span></code>. Defaults to
 the span of <code class="docutils literal notranslate"><span class="pre">psr</span></code>’s TOAs.</p></li>
-<li><p><strong>logmode</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a><em>, </em><em>optional</em>) – Index of the lowest linear mode, which sits at <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">logmode)</span> <span class="pre">/</span> <span class="pre">T</span></code>; the
+<li><p><strong>logmode</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Index of the lowest linear mode, which sits at <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">logmode)</span> <span class="pre">/</span> <span class="pre">T</span></code>; the
 log-spaced modes fill in below <code class="docutils literal notranslate"><span class="pre">(logmode</span> <span class="pre">+</span> <span class="pre">0.5)</span> <span class="pre">/</span> <span class="pre">T</span></code>. Default 0 gives the
 standard <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">/</span> <span class="pre">T</span></code> grid. Must be &gt;= 0.</p></li>
-<li><p><strong>f_min</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Lowest frequency covered by the log-spaced modes, in Hz. Required if
+<li><p><strong>f_min</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Lowest frequency covered by the log-spaced modes, in Hz. Required if
 <code class="docutils literal notranslate"><span class="pre">nlog</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>, ignored otherwise.</p></li>
-<li><p><strong>nlog</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a><em>, </em><em>optional</em>) – Number of log-spaced modes, between 0 and <code class="docutils literal notranslate"><span class="pre">components</span></code>. Default 0 gives a
+<li><p><strong>nlog</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Number of log-spaced modes, between 0 and <code class="docutils literal notranslate"><span class="pre">components</span></code>. Default 0 gives a
 purely linear basis.</p></li>
-<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Reference radio frequency in MHz. Default 800.</p></li>
+<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Reference radio frequency in MHz. Default 800.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -805,20 +805,20 @@ the log-spaced modes are added on top; see <a class="reference internal" href="#
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>psr</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">pulsar.Pulsar</span></code>) – Discovery Pulsar object containing TOAs and radio frequencies.</p></li>
-<li><p><strong>components</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Total number of frequency modes, log-spaced plus linear, as for
+<li><p><strong>components</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Total number of frequency modes, log-spaced plus linear, as for
 <a class="reference internal" href="#discovery.signals.fourierbasis" title="discovery.signals.fourierbasis"><code class="xref py py-func docutils literal notranslate"><span class="pre">fourierbasis()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">nlog</span></code> of them are log-spaced and the remaining
 <code class="docutils literal notranslate"><span class="pre">components</span> <span class="pre">-</span> <span class="pre">nlog</span></code> are linear. Must be an int.</p></li>
-<li><p><strong>T</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Time span in seconds that sets the linear grid spacing <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">T</span></code>. Defaults to
+<li><p><strong>T</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Time span in seconds that sets the linear grid spacing <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">T</span></code>. Defaults to
 the span of <code class="docutils literal notranslate"><span class="pre">psr</span></code>’s TOAs.</p></li>
-<li><p><strong>alpha</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Chromatic index. Default 4.</p></li>
-<li><p><strong>logmode</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a><em>, </em><em>optional</em>) – Index of the lowest linear mode, which sits at <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">logmode)</span> <span class="pre">/</span> <span class="pre">T</span></code>; the
+<li><p><strong>alpha</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Chromatic index. Default 4.</p></li>
+<li><p><strong>logmode</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Index of the lowest linear mode, which sits at <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">logmode)</span> <span class="pre">/</span> <span class="pre">T</span></code>; the
 log-spaced modes fill in below <code class="docutils literal notranslate"><span class="pre">(logmode</span> <span class="pre">+</span> <span class="pre">0.5)</span> <span class="pre">/</span> <span class="pre">T</span></code>. Default 0 gives the
 standard <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">/</span> <span class="pre">T</span></code> grid. Must be &gt;= 0.</p></li>
-<li><p><strong>f_min</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Lowest frequency covered by the log-spaced modes, in Hz. Required if
+<li><p><strong>f_min</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Lowest frequency covered by the log-spaced modes, in Hz. Required if
 <code class="docutils literal notranslate"><span class="pre">nlog</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>, ignored otherwise.</p></li>
-<li><p><strong>nlog</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a><em>, </em><em>optional</em>) – Number of log-spaced modes, between 0 and <code class="docutils literal notranslate"><span class="pre">components</span></code>. Default 0 gives a
+<li><p><strong>nlog</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Number of log-spaced modes, between 0 and <code class="docutils literal notranslate"><span class="pre">components</span></code>. Default 0 gives a
 purely linear basis.</p></li>
-<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Reference radio frequency in MHz. Default 800.</p></li>
+<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Reference radio frequency in MHz. Default 800.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -846,13 +846,13 @@ MNRAS 446, 2 (2015).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>T</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Duration of the experiment in seconds.</p></li>
-<li><p><strong>logmode</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Index of the lowest linear mode, which sits at <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">logmode)</span> <span class="pre">/</span> <span class="pre">T</span></code>.
+<li><p><strong>T</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Duration of the experiment in seconds.</p></li>
+<li><p><strong>logmode</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Index of the lowest linear mode, which sits at <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">logmode)</span> <span class="pre">/</span> <span class="pre">T</span></code>.
 Log-spaced modes fill in below <code class="docutils literal notranslate"><span class="pre">(logmode</span> <span class="pre">+</span> <span class="pre">0.5)</span> <span class="pre">/</span> <span class="pre">T</span></code>. Must be &gt;= 0.</p></li>
-<li><p><strong>f_min</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Lowest frequency covered by the log-spaced modes, in Hz. Only used if
+<li><p><strong>f_min</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Lowest frequency covered by the log-spaced modes, in Hz. Only used if
 <code class="docutils literal notranslate"><span class="pre">nlog</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>.</p></li>
-<li><p><strong>nlin</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Number of linearly spaced frequencies.</p></li>
-<li><p><strong>nlog</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Number of log-spaced frequencies.</p></li>
+<li><p><strong>nlin</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Number of linearly spaced frequencies.</p></li>
+<li><p><strong>nlog</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Number of log-spaced frequencies.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -863,7 +863,7 @@ Log-spaced modes fill in below <code class="docutils literal notranslate"><span 
 </p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.14)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">logmode</span> <span class="pre">&lt;</span> <span class="pre">0</span></code>, or if <code class="docutils literal notranslate"><span class="pre">nlog</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">f_min</span></code> is None.</p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">logmode</span> <span class="pre">&lt;</span> <span class="pre">0</span></code>, or if <code class="docutils literal notranslate"><span class="pre">nlog</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">f_min</span></code> is None.</p>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
@@ -879,7 +879,7 @@ than <code class="docutils literal notranslate"><span class="pre">f_min</span></
 <dd><p>Ridge (diagonal) covariance kernel factory.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>log10_sigma_ridge</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Log10 of the amplitude; diagonal entries are
+<dd class="field-odd"><p><strong>log10_sigma_ridge</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Log10 of the amplitude; diagonal entries are
 <span class="math notranslate nohighlight">\(\sigma^2 = 10^{2\,\texttt{log10\_sigma\_ridge}}\)</span>.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -900,8 +900,8 @@ lag vector <em>tau</em>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>log10_sigma_sq_exp</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Log10 of the amplitude.</p></li>
-<li><p><strong>log10_ell</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Log10 of the length scale in <strong>days</strong>.</p></li>
+<li><p><strong>log10_sigma_sq_exp</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Log10 of the amplitude.</p></li>
+<li><p><strong>log10_ell</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Log10 of the length scale in <strong>days</strong>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -928,11 +928,11 @@ lag vector <em>tau</em>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>log10_sigma_quasi_periodic</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Log10 of the amplitude.</p></li>
-<li><p><strong>log10_ell</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Log10 of the squared-exponential length scale in <strong>days</strong>.</p></li>
-<li><p><strong>log10_gamma_p</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Log10 of the periodic damping amplitude (direct scale: larger →
+<li><p><strong>log10_sigma_quasi_periodic</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Log10 of the amplitude.</p></li>
+<li><p><strong>log10_ell</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Log10 of the squared-exponential length scale in <strong>days</strong>.</p></li>
+<li><p><strong>log10_gamma_p</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Log10 of the periodic damping amplitude (direct scale: larger →
 stronger periodic decay, matching enterprise convention).</p></li>
-<li><p><strong>log10_p</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Log10 of the period in <strong>years</strong>.</p></li>
+<li><p><strong>log10_p</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Log10 of the period in <strong>years</strong>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -960,9 +960,9 @@ stronger periodic decay, matching enterprise convention).</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>log10_sigma_matern</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Log10 of the amplitude.</p></li>
-<li><p><strong>log10_ell</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Log10 of the length scale in <strong>days</strong>.</p></li>
-<li><p><strong>nu</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a>) – Smoothness parameter; must be one of <code class="docutils literal notranslate"><span class="pre">{0.5,</span> <span class="pre">1.5,</span> <span class="pre">2.5}</span></code>.</p></li>
+<li><p><strong>log10_sigma_matern</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Log10 of the amplitude.</p></li>
+<li><p><strong>log10_ell</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Log10 of the length scale in <strong>days</strong>.</p></li>
+<li><p><strong>nu</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Smoothness parameter; must be one of <code class="docutils literal notranslate"><span class="pre">{0.5,</span> <span class="pre">1.5,</span> <span class="pre">2.5}</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -974,7 +974,7 @@ stronger periodic decay, matching enterprise convention).</p></li>
 <dd class="field-odd"><p>Callable</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.14)"><strong>ValueError</strong></a> – If <em>nu</em> is not in <code class="docutils literal notranslate"><span class="pre">{0.5,</span> <span class="pre">1.5,</span> <span class="pre">2.5}</span></code>.</p>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>nu</em> is not in <code class="docutils literal notranslate"><span class="pre">{0.5,</span> <span class="pre">1.5,</span> <span class="pre">2.5}</span></code>.</p>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
@@ -1014,16 +1014,16 @@ parameters scores them on that scale rather than on the data.</p>
 <li><p><strong>fmat</strong> (<em>callable</em>) – Basis factory, <code class="docutils literal notranslate"><span class="pre">fmat(*param_values)</span> <span class="pre">-&gt;</span> <span class="pre">(N_toa,</span> <span class="pre">N_col)</span></code> array. May carry an
 <code class="docutils literal notranslate"><span class="pre">ncol</span></code> attribute giving its column count; if absent, the width is found by
 evaluating it once.</p></li>
-<li><p><strong>constant</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Prior variance on each coefficient, in s^2. The basis columns are
+<li><p><strong>constant</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Prior variance on each coefficient, in s^2. The basis columns are
 orthonormal, so this is the variance per unit-norm column. The default,
 1e40, is effectively flat and matches enterprise. See Notes before
 comparing models.</p></li>
-<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><em>optional</em>) – Base name for the GP parameters.</p></li>
-<li><p><strong>param_names</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><em>optional</em>) – Names of the parameters passed positionally to <code class="docutils literal notranslate"><span class="pre">fmat</span></code>.</p></li>
-<li><p><strong>noisedict</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>, </em><em>optional</em>) – Fixed parameter values, keyed by full parameter name. If every parameter in
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Base name for the GP parameters.</p></li>
+<li><p><strong>param_names</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Names of the parameters passed positionally to <code class="docutils literal notranslate"><span class="pre">fmat</span></code>.</p></li>
+<li><p><strong>noisedict</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><em>optional</em>) – Fixed parameter values, keyed by full parameter name. If every parameter in
 <code class="docutils literal notranslate"><span class="pre">param_names</span></code> is present, the basis is evaluated once and a
 <a class="reference internal" href="matrix.html#discovery.matrix.ConstantGP" title="discovery.matrix.ConstantGP"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConstantGP</span></code></a> is returned.</p></li>
-<li><p><strong>project</strong> (<em>array</em><em>, </em><a class="reference internal" href="matrix.html#discovery.matrix.GP" title="discovery.matrix.GP"><em>GP</em></a><em>, or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em> of </em><em>these</em><em>, </em><em>optional</em>) – Further bases to remove alongside the timing model. Each is an array or a GP
+<li><p><strong>project</strong> (<em>array</em><em>, </em><a class="reference internal" href="matrix.html#discovery.matrix.GP" title="discovery.matrix.GP"><em>GP</em></a><em>, or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> of </em><em>these</em><em>, </em><em>optional</em>) – Further bases to remove alongside the timing model. Each is an array or a GP
 with a non-callable <code class="docutils literal notranslate"><span class="pre">F</span></code>.</p></li>
 </ul>
 </dd>
@@ -1035,7 +1035,7 @@ with a non-callable <code class="docutils literal notranslate"><span class="pre"
 <dd class="field-odd"><p><a class="reference internal" href="matrix.html#discovery.matrix.ConstantGP" title="discovery.matrix.ConstantGP">ConstantGP</a> or <a class="reference internal" href="matrix.html#discovery.matrix.VariableGP" title="discovery.matrix.VariableGP">VariableGP</a></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.14)"><strong>ValueError</strong></a> – If a basis passed to <code class="docutils literal notranslate"><span class="pre">project</span></code> has a callable <code class="docutils literal notranslate"><span class="pre">F</span></code>.</p>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a basis passed to <code class="docutils literal notranslate"><span class="pre">project</span></code> has a callable <code class="docutils literal notranslate"><span class="pre">F</span></code>.</p>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
@@ -1058,7 +1058,7 @@ for example when testing for a chromatic GP. For evidence comparisons, set
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>psr</strong> (<a class="reference internal" href="pulsar.html#discovery.pulsar.Pulsar" title="discovery.pulsar.Pulsar"><em>Pulsar</em></a>) – Discovery Pulsar object.</p></li>
-<li><p><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Factor applied to <code class="docutils literal notranslate"><span class="pre">psr.Mmat</span></code> before normalising. Default is 1.0.</p></li>
+<li><p><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Factor applied to <code class="docutils literal notranslate"><span class="pre">psr.Mmat</span></code> before normalising. Default is 1.0.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1085,7 +1085,7 @@ unchanged.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>psr</strong> (<a class="reference internal" href="pulsar.html#discovery.pulsar.Pulsar" title="discovery.pulsar.Pulsar"><em>Pulsar</em></a>) – Discovery Pulsar object.</p></li>
-<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Reference frequency in MHz. Defaults to the geometric mean of the TOA
+<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Reference frequency in MHz. Defaults to the geometric mean of the TOA
 frequencies.</p></li>
 </ul>
 </dd>
@@ -1115,14 +1115,14 @@ parameter name <code class="docutils literal notranslate"><span class="pre">{psr
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>psr</strong> (<a class="reference internal" href="pulsar.html#discovery.pulsar.Pulsar" title="discovery.pulsar.Pulsar"><em>Pulsar</em></a>) – Discovery Pulsar object.</p></li>
-<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Reference frequency in MHz. Defaults to the geometric mean of the TOA
+<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Reference frequency in MHz. Defaults to the geometric mean of the TOA
 frequencies.</p></li>
-<li><p><strong>constant</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Prior variance on each coefficient, in s^2. Default is 1e40. See the Notes of
+<li><p><strong>constant</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Prior variance on each coefficient, in s^2. Default is 1e40. See the Notes of
 <a class="reference internal" href="#discovery.signals.makegp_improper_varF" title="discovery.signals.makegp_improper_varF"><code class="xref py py-func docutils literal notranslate"><span class="pre">makegp_improper_varF()</span></code></a> before comparing models.</p></li>
-<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><em>optional</em>) – Base name for the GP parameters. Default is ‘chrom_gp’.</p></li>
-<li><p><strong>project</strong> (<em>array</em><em>, </em><a class="reference internal" href="matrix.html#discovery.matrix.GP" title="discovery.matrix.GP"><em>GP</em></a><em>, or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em> of </em><em>these</em><em>, </em><em>optional</em>) – Further bases to remove alongside the timing model. Each is an array or a GP
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Base name for the GP parameters. Default is ‘chrom_gp’.</p></li>
+<li><p><strong>project</strong> (<em>array</em><em>, </em><a class="reference internal" href="matrix.html#discovery.matrix.GP" title="discovery.matrix.GP"><em>GP</em></a><em>, or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> of </em><em>these</em><em>, </em><em>optional</em>) – Further bases to remove alongside the timing model. Each is an array or a GP
 with a non-callable <code class="docutils literal notranslate"><span class="pre">F</span></code>.</p></li>
-<li><p><strong>noisedict</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>, </em><em>optional</em>) – Fixed parameter values. If <code class="docutils literal notranslate"><span class="pre">{psr.name}_{name}_alpha</span></code> is present, the basis
+<li><p><strong>noisedict</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><em>optional</em>) – Fixed parameter values. If <code class="docutils literal notranslate"><span class="pre">{psr.name}_{name}_alpha</span></code> is present, the basis
 is evaluated once and a <a class="reference internal" href="matrix.html#discovery.matrix.ConstantGP" title="discovery.matrix.ConstantGP"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConstantGP</span></code></a> is returned.</p></li>
 </ul>
 </dd>
@@ -1151,7 +1151,7 @@ between bins weighted by the DM signature.</p>
 <li><p><strong>covariance</strong> (<em>callable</em>) – Function that returns the time domain autocorrelation for a given
 separation (tau). Must have signature <cite>covariance(tau, *params)</cite> where
 tau is the time separation array.</p></li>
-<li><p><strong>dt</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Time bin width in seconds for quantizing TOAs. Default is 1.0.</p></li>
+<li><p><strong>dt</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Time bin width in seconds for quantizing TOAs. Default is 1.0.</p></li>
 <li><p><strong>Umat</strong> (<em>ndarray</em><em>, </em><em>optional</em>) – Design matrix mapping the low-rank GP to the TOA residuals. If None,
 it will be constructed by quantizing the TOAs and weighting by the DM signature.
 Default is None.</p></li>
@@ -1159,12 +1159,12 @@ Default is None.</p></li>
 at the separations between nodes. Required if <code class="docutils literal notranslate"><span class="pre">Umat</span></code> is given. If
 <code class="docutils literal notranslate"><span class="pre">Umat</span></code> is None, each node is the mean TOA of its bin, weighted by the
 DM signature. Default is None.</p></li>
-<li><p><strong>common</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a><em>, </em><em>optional</em>) – List of parameter names that should be treated as common (shared) across
+<li><p><strong>common</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>, </em><em>optional</em>) – List of parameter names that should be treated as common (shared) across
 pulsars rather than pulsar-specific. Default is [].</p></li>
-<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em>, </em><em>optional</em>) – Base name for the GP parameters. Used as prefix for parameter naming.
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Base name for the GP parameters. Used as prefix for parameter naming.
 Default is ‘dm_gp’.</p></li>
-<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.14)"><em>float</em></a><em>, </em><em>optional</em>) – Reference frequency in MHz for scaling the DM signature. Default is 1400 MHz.</p></li>
-<li><p><strong>noisedict</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a><em>, </em><em>optional</em>) – If it supplies values for all of the GP’s hyperparameters (fixed-point
+<li><p><strong>fref</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Reference frequency in MHz for scaling the DM signature. Default is 1400 MHz.</p></li>
+<li><p><strong>noisedict</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>, </em><em>optional</em>) – If it supplies values for all of the GP’s hyperparameters (fixed-point
 analysis), the covariance is evaluated once and a <code class="xref py py-class docutils literal notranslate"><span class="pre">matrix.ConstantGP</span></code>
 is returned so its contribution to the covariance is cached rather than
 sampled; otherwise a <code class="xref py py-class docutils literal notranslate"><span class="pre">matrix.VariableGP</span></code> is returned. Default is {}.</p></li>
@@ -1420,7 +1420,7 @@ time-domain covariance via <a class="reference internal" href="#discovery.signal
 <span class="sig-prename descclassname"><span class="pre">discovery.signals.</span></span><span class="sig-name descname"><span class="pre">freespectrum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log10_rho</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/discovery/signals.html#freespectrum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#discovery.signals.freespectrum" title="Link to this definition">#</a></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>log10_rho</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Sequence" title="(in Python v3.14)"><em>Sequence</em></a>)</p>
+<dd class="field-odd"><p><strong>log10_rho</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Sequence" title="(in Python v3.15)"><em>Sequence</em></a>)</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1436,7 +1436,7 @@ while the common red noise PSD is added only to the first
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>components</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Number of shared Fourier frequency components used by the CRN model.
+<li><p><strong>components</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Number of shared Fourier frequency components used by the CRN model.
 This determines how many low-frequency bins of the intrinsic basis
 receive the CRN contribution (specifically, the first
 <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">components</span></code> entries, corresponding to sine/cosine pairs).
@@ -1449,7 +1449,7 @@ and return a PSD array over the full basis.</p></li>
 <li><p><strong>crn_psd</strong> (<em>callable</em>) – PSD function for the common red noise. Must accept <code class="docutils literal notranslate"><span class="pre">(f,</span> <span class="pre">df,</span> <span class="pre">...)</span></code>
 and return a PSD array. Will only be called on the first
 <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">components</span></code> frequency bins.</p></li>
-<li><p><strong>crn_prefix</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a><em> or </em><em>None</em>) – Prefix applied to CRN parameter names that overlap with IRN names.
+<li><p><strong>crn_prefix</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>None</em>) – Prefix applied to CRN parameter names that overlap with IRN names.
 For example, if both PSDs have <code class="docutils literal notranslate"><span class="pre">log10_A</span></code> and <code class="docutils literal notranslate"><span class="pre">crn_prefix='crn_'</span></code>,
 the combined function will have <code class="docutils literal notranslate"><span class="pre">log10_A</span></code> (IRN) and
 <code class="docutils literal notranslate"><span class="pre">crn_log10_A</span></code> (CRN) as separate parameters.
